@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karang Taruna Mekarjaya — Profil & Kegiatan</title>
+  <meta name="description" content="Website profil organisasi Karang Taruna dengan informasi, struktur, program kerja, dan update kegiatan." />
+  <meta property="og:title" content="Karang Taruna Mekarjaya — Profil & Kegiatan" />
+  <meta property="og:description" content="Profil organisasi, struktur, program, dan update kegiatan terbaru." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root{
+      --bg:#0f1226; --bg2:#0b0e1f; --fg:#eef0ff; --muted:#c7cdff; --accent:#78ffd6; --accent2:#7c86ff; --card:#151a35; --line:rgba(255,255,255,.10);
+      --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    body{color:var(--fg);background:linear-gradient(180deg,var(--bg),var(--bg2));}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:0 18px}
+
+    header{position:sticky;top:0;z-index:40;backdrop-filter:saturate(160%) blur(8px);background:linear-gradient(180deg, rgba(10,12,26,.85), rgba(10,12,26,.55));border-bottom:1px solid var(--line)}
+    nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:800}
+    .logo{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 22px rgba(120,133,255,.35)}
+    .nav-links{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .nav-links a{padding:8px 10px;border-radius:10px}
+    .nav-links a:hover{background:rgba(255,255,255,.08)}
+
+    .btn{display:inline-block;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#8ee9ff);color:#07111a;font-weight:800;box-shadow:var(--shadow);transition:transform .15s ease}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);box-shadow:none}
+
+    .hero{padding:80px 0 56px;position:relative}
+    .hero h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:0 0 10px}
+    .hero p{color:var(--muted);max-width:760px;margin:0 0 20px}
+
+    section{padding:56px 0}
+    .section-title{font-size:26px;margin:0 0 8px}
+    .section-sub{margin:0 0 22px;color:var(--muted)}
+
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:900px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}}
+
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .muted{color:var(--muted)}
+    ul.clean{margin:0;padding-left:18px}
+
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:12px}
+
+    .kegiatan-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    @media (max-width:900px){.kegiatan-list{grid-template-columns:1fr}}
+    .kegiatan-item{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+    .kegiatan-item h4{margin:0}
+    .kegiatan-meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+    .kegiatan-actions{display:flex;gap:10px;margin-top:auto}
+
+    .footer{padding:40px 0;color:#cbd1ff88;border-top:1px solid var(--line)}
+
+    .table{width:100%;border-collapse:separate;border-spacing:0}
+    .table th,.table td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+    .table th{color:var(--muted);font-weight:600}
+  </style>
+  <style id="enhanceStyles">
+    html{scroll-behavior:smooth}
+    .btn.small{padding:8px 12px;font-weight:700;border-radius:10px}
+    .card,.kegiatan-item{transition:transform .18s ease, box-shadow .18s ease}
+    .card:hover,.kegiatan-item:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+    .switch{display:inline-flex;align-items:center;gap:8px}
+    .switch input{display:none}
+    .switch .track{width:44px;height:24px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid var(--line);position:relative}
+    .switch .thumb{width:18px;height:18px;border-radius:50%;background:#fff;position:absolute;top:2px;left:3px;transition:left .2s}
+    .switch input:checked + .track .thumb{left:23px}
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease}
+    .reveal.is-inview{opacity:1;transform:none}
+    html[data-theme="light"]{--bg:#f6f7fb;--bg2:#fff;--fg:#0b1026;--muted:#4a5882;--card:#ffffff;--line:rgba(0,0,0,.09)}
+    html[data-theme="light"] body{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+    html[data-theme="light"] .btn{color:#05202a}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand"><span class="logo"></span> Karang Taruna Mekarjaya</div>
+        <div class="nav-links">
+          <a href="#profil">Profil</a>
+          <a href="#struktur">Struktur</a>
+          <a href="#program">Program</a>
+          <a href="#kegiatan">Kegiatan</a>
+          <a href="#galeri">Galeri</a>
+          <a href="#arsip">Arsip</a>
+          <a href="#admin" class="btn ghost">Admin</a>
+          <a href="#kontak" class="btn ghost">Kontak</a>
+          <label class="switch" title="Ubah tema">
+            <input id="themeToggle" type="checkbox" />
+            <span class="track"><span class="thumb"></span></span>
+          </label>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <span class="badge">Resmi • Karang Taruna</span>
+      <h1>Karang Taruna Desa Mekarjaya</h1>
+      <p>Wadah pengembangan generasi muda tingkat desa dalam bidang keorganisasian, sosial, ekonomi kreatif, olahraga, dan kepemudaan. Situs ini memuat profil, struktur, program kerja, serta update kegiatan terbaru.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="#kegiatan">Lihat Kegiatan Terbaru</a>
+        <a class="btn ghost" href="#profil">Tentang Kami</a>
+      </div>
+    </section>
+
+    <section class="container" id="profil">
+      <h2 class="section-title">Profil Singkat</h2>
+      <p class="section-sub">Visi, misi, dan dasar hukum organisasi.</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Visi</h3>
+          <p>Terwujudnya pemuda Mekarjaya yang berkarakter, mandiri, berdaya saing, dan berkontribusi aktif bagi masyarakat.</p>
+        </div>
+        <div class="card">
+          <h3>Misi</h3>
+          <ul class="clean">
+            <li>Pemberdayaan potensi pemuda melalui pelatihan dan usaha produktif.</li>
+            <li>Menguatkan kepedulian sosial dan lingkungan.</li>
+            <li>Mendorong kolaborasi lintas lembaga (pemerintah, sekolah, UMKM).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Dasar</h3>
+          <p>Peraturan Menteri Sosial RI No. 25/2019 tentang Karang Taruna dan AD/ART Karang Taruna Desa Mekarjaya.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="struktur">
+      <h2 class="section-title">Struktur Organisasi (2025–2030)</h2>
+      <p class="section-sub">Susunan pengurus inti.</p>
+      <div class="card">
+        <table class="table">
+          <thead><tr><th>Jabatan</th><th>Nama</th></tr></thead>
+          <tbody>
+            <tr><td>Pelindung</td><td>Kepala Desa Mekarjaya</td></tr>
+            <tr><td>Pembina</td><td>Rudi Hartono, S.Pd.</td></tr>
+            <tr><td>Ketua</td><td>Ari Rizky</td></tr>
+            <tr><td>Wakil Ketua</td><td>Sinta Maharani</td></tr>
+            <tr><td>Sekretaris</td><td>Dimas Pratama</td></tr>
+            <tr><td>Bendahara</td><td>Nadya Putri</td></tr>
+            <tr><td>Seksi Olahraga</td><td>Fajar Ramdhan</td></tr>
+            <tr><td>Seksi Sosial</td><td>Maya Anggraini</td></tr>
+            <tr><td>Seksi Kewirausahaan</td><td>Raka Prasetyo</td></tr>
+            <tr><td>Seksi Lingkungan</td><td>Lestari Wulandari</td></tr>
+            <tr><td>Seksi Pendidikan</td><td>Hafiz Alamsyah</td></tr>
+            <tr><td>Humas & Dokumentasi</td><td>Yuni Kurniasih</td></tr>
+            <tr><td>IT & Media</td><td>Bagas Saputra</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:10px">*Ganti nama sesuai pengurus aktual.</p>
+    </section>
+
+    <section class="container" id="program">
+      <h2 class="section-title">Program Kerja Utama</h2>
+      <p class="section-sub">Ringkasan program prioritas selama periode berjalan.</p>
+      <div class="grid cols-3">
+        <div class="card"><h3>Olahraga & Kepemudaan</h3><ul class="clean"><li>Liga Karang Taruna Antar-RT</li><li>Pelatihan Wasit & Pelatih</li><li>Jelajah Alam & Bakti Sosial</li></ul></div>
+        <div class="card"><h3>Ekonomi Kreatif</h3><ul class="clean"><li>Pelatihan Konten UMKM</li><li>Bazar Mingguan</li><li>Inkubator Usaha Remaja</li></ul></div>
+        <div class="card"><h3>Sosial & Lingkungan</h3><ul class="clean"><li>Bank Sampah</li><li>Cek Kesehatan Berkala</li><li>Donor Darah & Santunan</li></ul></div>
+      </div>
+    </section>
+
+    <section class="container" id="kegiatan">
+      <h2 class="section-title">Kegiatan Terbaru</h2>
+      <p class="section-sub">Update kegiatan ditampilkan otomatis. Gunakan filter atau pencarian cepat.</p>
+      <div class="card" style="margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <label for="filter" class="muted">Filter:</label>
+        <select id="filter" style="padding:10px;border-radius:10px;border:1px solid var(--line);background:#0f1230;color:var(--fg)">
+          <option value="">Semua</option>
+          <option>Olahraga</option>
+          <option>Sosial</option>
+          <option>Pemuda</option>
+          <option>Ekonomi</option>
+          <option>Lingkungan</option>
+        </select>
+        <input id="searchKegiatan" placeholder="Cari kegiatan..." style="padding:10px;border-radius:10px;border:1px solid var(--line);background:#0f1230;color:var(--fg);flex:1;min-width:220px" />
+        <a class="btn ghost" id="btnKirim" href="https://wa.me/6281234567890?text=Halo%20Karang%20Taruna%2C%20saya%20ingin%20mengirim%20info%20kegiatan." target="_blank" rel="noopener">Kirim Info via WA</a>
+      </div>
+      <div class="kegiatan-list" id="kegiatanList"></div>
+      <p class="muted" style="margin-top:10px">Tip: gunakan Google Sheets publik (CSV) untuk input massal, lalu panggil <code>loadFromSheet(URL)</code> pada skrip.</p>
+    </section>
+
+    <section class="container" id="galeri">
+      <h2 class="section-title">Galeri</h2>
+      <p class="section-sub">Dokumentasi singkat kegiatan (bisa tautkan ke Google Drive/YouTube/Instagram).</p>
+      <div class="grid cols-3">
+        <div class="card reveal">
+          <h4>Kerja Bakti Bersih Desa</h4>
+          <p class="muted">05 Oktober 2025 • Penanaman 50 bibit & pembersihan saluran.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn open-album" data-album="0" href="#">Album</a><a class="btn ghost" href="#kegiatan">Detail</a></div>
+        </div>
+        <div class="card reveal">
+          <h4>Turnamen Futsal Antar-RT</h4>
+          <p class="muted">22 September 2025 • Kualifikasi & final.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn open-album" data-album="1" href="#">Album</a><a class="btn ghost" href="#kegiatan">Detail</a></div>
+        </div>
+        <div class="card reveal">
+          <h4>Donor Darah & Cek Kesehatan</h4>
+          <p class="muted">15 Juli 2025 • Target 100 pendonor, tercapai 97.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn open-album" data-album="2" href="#">Album</a><a class="btn ghost" href="#kegiatan">Detail</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="kontak">
+      <h2 class="section-title">Kontak & Media</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Alamat Sekretariat</h3>
+          <p>Balai Desa Mekarjaya, Jl. ————, Kec. ————, Kab. ————</p>
+          <p class="muted">Email: karangtaruna@contoh.id • WA: 0812-3456-7890</p>
+        </div>
+        <div class="card">
+          <h3>Media Sosial</h3>
+          <ul class="clean">
+            <li>Instagram: @karangtaruna.mekarjaya</li>
+            <li>Facebook: Karang Taruna Mekarjaya</li>
+            <li>YouTube: Karang Taruna Mekarjaya</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  
+    <section class="container reveal" id="arsip">
+      <h2 class="section-title">Arsip Dokumen</h2>
+      <p class="section-sub">Unduhan dokumen resmi: proposal, notulen, LPJ, SK, dan program kerja.</p>
+      <div class="card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+        <input id="arsipSearch" placeholder="Cari dokumen..." style="padding:10px;border-radius:10px;border:1px solid var(--line);background:#0f1230;color:var(--fg);flex:1;min-width:220px" />
+        <select id="arsipJenis" style="padding:10px;border-radius:10px;border:1px solid var(--line);background:#0f1230;color:var(--fg)">
+          <option value="">Semua Jenis</option>
+          <option value="Proposal">Proposal</option>
+          <option value="Notulen">Notulen</option>
+          <option value="LPJ">LPJ</option>
+          <option value="SK">SK</option>
+          <option value="Program">Program</option>
+        </select>
+        <select id="arsipTahun" style="padding:10px;border-radius:10px;border:1px solid var(--line);background:#0f1230;color:var(--fg)">
+          <option value="">Semua Tahun</option>
+          <option>2025</option>
+          <option>2024</option>
+        </select>
+      </div>
+      <div class="card">
+        <table class="table" id="arsipTable">
+          <thead>
+            <tr><th>Nama Dokumen</th><th>Jenis</th><th>Tanggal</th><th>Tautan</th></tr>
+          </thead>
+          <tbody id="arsipTbody">
+            <tr><td>Proposal Kegiatan Hari Sumpah Pemuda</td><td>Proposal</td><td>2025-10-10</td><td><a class="btn ghost" href="#" target="_blank" rel="noopener">Lihat</a></td></tr>
+            <tr><td>Notulen Rapat Bulanan Oktober</td><td>Notulen</td><td>2025-10-05</td><td><a class="btn ghost" href="#" target="_blank" rel="noopener">Unduh</a></td></tr>
+            <tr><td>LPJ Turnamen Futsal 2025</td><td>LPJ</td><td>2025-09-28</td><td><a class="btn ghost" href="#" target="_blank" rel="noopener">Lihat</a></td></tr>
+            <tr><td>SK Pengurus Karang Taruna 2025–2030</td><td>SK</td><td>2025-07-01</td><td><a class="btn ghost" href="#" target="_blank" rel="noopener">Lihat</a></td></tr>
+            <tr><td>Program Kerja Tahunan 2025</td><td>Program</td><td>2025-06-15</td><td><a class="btn ghost" href="#" target="_blank" rel="noopener">Unduh</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:10px">Tip: Simpan di Google Drive/OneDrive, lalu tempel tautan berbagi pada kolom "Tautan".</p>
+    </section>
+      <section class="container" id="admin">
+      <h2 class="section-title">Panel Admin Sederhana</h2>
+      <p class="section-sub">Form ini berjalan <em>di sisi klien</em> (untuk demo). Jangan gunakan untuk data sensitif. Untuk produksi, pasang backend login sesungguhnya.</p>
+      <div class="grid cols-2">
+        <div class="card" id="adminLoginCard">
+          <h3>Masuk Admin</h3>
+          <label for="adminPass">Password</label>
+          <input id="adminPass" type="password" placeholder="isi password admin" />
+          <div style="margin-top:10px;display:flex;gap:10px"><button class="btn" id="btnAdminLogin">Masuk</button><button class="btn ghost" id="btnAdminLogout" style="display:none">Keluar</button></div>
+          <p class="muted" style="margin-top:8px">Default: <code>karangtaruna</code> — ubah di kode.</p>
+        </div>
+
+        <div class="card" id="adminPanel" style="display:none">
+          <h3>Tambah Kegiatan</h3>
+          <div class="grid cols-2">
+            <div>
+              <label>Judul</label>
+              <input id="k_judul" placeholder="Judul kegiatan" />
+            </div>
+            <div>
+              <label>Tanggal</label>
+              <input id="k_tanggal" type="date" />
+            </div>
+            <div>
+              <label>Kategori</label>
+              <select id="k_kategori">
+                <option>Olahraga</option><option>Sosial</option><option>Pemuda</option><option>Ekonomi</option><option>Lingkungan</option>
+              </select>
+            </div>
+            <div>
+              <label>Tautan dokumentasi (opsional)</label>
+              <input id="k_tautan" type="url" placeholder="# atau https://" />
+            </div>
+          </div>
+          <div style="margin-top:10px">
+            <label>Ringkasan</label>
+            <textarea id="k_ringkas" rows="3" placeholder="Ringkas kegiatan"></textarea>
+          </div>
+          <div style="margin-top:12px"><button class="btn" id="btnAddKegiatan">+ Tambah</button></div>
+        </div>
+      </div>
+
+      <div class="card" id="adminArsip" style="display:none;margin-top:16px">
+        <h3>Tambah Dokumen Arsip</h3>
+        <div class="grid cols-3">
+          <div>
+            <label>Nama Dokumen</label>
+            <input id="a_nama" placeholder="Nama file / judul" />
+          </div>
+          <div>
+            <label>Jenis</label>
+            <select id="a_jenis">
+              <option>Proposal</option><option>Notulen</option><option>LPJ</option><option>SK</option><option>Program</option>
+            </select>
+          </div>
+          <div>
+            <label>Tanggal</label>
+            <input id="a_tanggal" type="date" />
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <label>Tautan</label>
+          <input id="a_tautan" type="url" placeholder="https://drive.google.com/..." />
+        </div>
+        <div style="margin-top:12px"><button class="btn" id="btnAddArsip">+ Tambah</button></div>
+      </div>
+
+      <details id="diagnostics" style="margin-top:16px" class="card">
+        <summary>ℹ️ Diagnostik & Uji Otomatis</summary>
+        <div id="testResults" class="muted" style="white-space:pre-wrap"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div>© <span id="year"></span> Karang Taruna Mekarjaya</div>
+      <div style="display:flex;gap:12px">
+        <a href="#arsip">Arsip Dokumen</a>
+        <a href="#">Kebijakan</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================
+    CARA UPDATE DATA KEGIATAN
+    1) Ubah array "DATA_KEGIATAN" di bawah (judul, tanggal YYYY-MM-DD, kategori, ringkas, tautan dokumentasi).
+    2) Alternatif: Gunakan Google Sheets (File > Publish to the web > CSV) dan ganti fungsi loadFromSheet dengan URL CSV publik.
+       const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/.../pub?output=csv'
+       lalu panggil loadFromSheet(SHEET_CSV_URL)
+  ==================== -->
+
+  <div id="lightbox" style="position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(2px);z-index:1000">
+    <div style="width:min(960px,92vw);max-height:86vh;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)">
+        <strong>Album Kegiatan</strong>
+        <button id="lbClose" class="btn small ghost">Tutup</button>
+      </div>
+      <div id="lbContent" style="padding:12px;overflow:auto"></div>
+    </div>
+  </div>
+
+  <script>
+    const DATA_KEGIATAN = [
+      { judul: 'Kerja Bakti Bersih Desa', tanggal: '2025-10-05', kategori: 'Lingkungan', ringkas: 'Bersih-bersih saluran air & penanaman 50 bibit.', tautan: '#' },
+      { judul: 'Turnamen Futsal Antar-RT', tanggal: '2025-09-22', kategori: 'Olahraga', ringkas: 'Babak kualifikasi dimulai. Pendaftaran ditutup 18/09.', tautan: '#' },
+      { judul: 'Pelatihan Konten untuk UMKM', tanggal: '2025-08-30', kategori: 'Ekonomi', ringkas: 'Optimasi IG & WhatsApp untuk warung dan kuliner.', tautan: '#' },
+      { judul: 'Donor Darah & Cek Kesehatan', tanggal: '2025-07-15', kategori: 'Sosial', ringkas: 'Kerja sama Puskesmas, target 100 pendonor.', tautan: '#' },
+      { judul: 'Pelatihan Kepemimpinan Pemuda', tanggal: '2025-06-12', kategori: 'Pemuda', ringkas: 'Materi public speaking & manajemen kegiatan.', tautan: '#' },
+    ];
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== Theme Toggle =====
+    (function(){
+      var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var savedTheme = localStorage.getItem('theme');
+      var initialTheme = savedTheme || (prefersLight ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', initialTheme === 'light' ? 'light' : 'dark');
+      var themeToggle = document.getElementById('themeToggle');
+      if(themeToggle){ themeToggle.checked = initialTheme==='light'; themeToggle.addEventListener('change',function(){
+        var t = themeToggle.checked ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        localStorage.setItem('theme', t);
+      }); }
+    })();
+
+    // ===== Scroll reveal =====
+    (function(){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-inview'); io.unobserve(e.target);} });
+      }, {threshold:0.12});
+      Array.prototype.forEach.call(document.querySelectorAll('.card, .kegiatan-item, .reveal'), function(el){ el.classList.add('reveal'); io.observe(el); });
+    })();
+
+    // ===== Kegiatan: pencarian + filter =====
+    (function(){
+      var searchKegiatan = document.getElementById('searchKegiatan');
+      var filterSel = document.getElementById('filter');
+      function applyKegiatan(){
+        var q = (filterSel && filterSel.value || '').trim();
+        var s = (searchKegiatan && searchKegiatan.value || '').toLowerCase();
+        var data = DATA_KEGIATAN.slice().sort(function(a,b){ return new Date(b.tanggal)-new Date(a.tanggal); });
+        var filtered = data.filter(function(x){
+          return (!q || x.kategori===q) && (!s || (x.judul + ' ' + x.ringkas).toLowerCase().indexOf(s) !== -1);
+        });
+        var elList = document.getElementById('kegiatanList');
+        if(!elList) return;
+        elList.innerHTML = '';
+        if(!filtered.length){ elList.innerHTML = '<div class="card muted">Tidak ditemukan hasil.</div>'; return; }
+        filtered.forEach(function(item){
+          var div=document.createElement('article');
+          div.className='kegiatan-item reveal';
+          div.innerHTML='<h4>'+item.judul+'</h4>'+
+            '<div class="kegiatan-meta"><span>📅 '+ new Date(item.tanggal).toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}) +'</span><span class="badge">'+item.kategori+'</span></div>'+
+            '<p class="muted">'+item.ringkas+'</p>'+
+            '<div class="kegiatan-actions"><a class="btn" href="'+item.tautan+'" target="_blank" rel="noopener">Dokumentasi</a><a class="btn ghost" href="#kontak">Hubungi</a></div>';
+          elList.appendChild(div);
+        });
+      }
+      if(searchKegiatan){ searchKegiatan.addEventListener('input', applyKegiatan); }
+      if(filterSel){ filterSel.addEventListener('change', applyKegiatan); }
+      applyKegiatan();
+    })();
+
+    // ===== Arsip: filter & cari =====
+    (function(){
+      var rows = Array.prototype.map.call(document.querySelectorAll('#arsipTbody tr'), function(tr){
+        var tds = tr.querySelectorAll('td');
+        return { el: tr, nama: tds[0].textContent.trim(), jenis: tds[1].textContent.trim(), tanggal: tds[2].textContent.trim() };
+      });
+      function filterArsip(){
+        var q = (document.getElementById('arsipSearch') && document.getElementById('arsipSearch').value || '').toLowerCase();
+        var j = (document.getElementById('arsipJenis') && document.getElementById('arsipJenis').value) || '';
+        var th = (document.getElementById('arsipTahun') && document.getElementById('arsipTahun').value) || '';
+        rows.forEach(function(r){
+          var year = (new Date(r.tanggal).getFullYear() || '').toString();
+          var ok = (!q || r.nama.toLowerCase().indexOf(q)!==-1) && (!j || r.jenis===j) && (!th || year===th);
+          r.el.style.display = ok ? '' : 'none';
+        });
+      }
+      ['arsipSearch','arsipJenis','arsipTahun'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.addEventListener('input', filterArsip); el.addEventListener('change', filterArsip);} });
+    })();
+
+    // ===== Lightbox Galeri (dummy) =====
+    (function(){
+      var GALLERY = [
+        ['Foto kerja bakti 1','Foto kerja bakti 2','Foto kerja bakti 3'],
+        ['Futsal babak penyisihan','Futsal final','Penutupan turnamen'],
+        ['Pendaftaran donor','Proses donor','Foto bersama']
+      ];
+      var lb = document.getElementById('lightbox');
+      var lbC = document.getElementById('lbContent');
+      function openAlbum(idx){
+        var html = '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">';
+        for(var i=0;i<GALLERY[idx].length;i++){
+          html += '<div class="card" style="height:180px;display:grid;place-items:center">'+GALLERY[idx][i]+'</div>';
+        }
+        html += '</div>';
+        lbC.innerHTML = html;
+        lb.style.display='grid';
+      }
+      var links = document.querySelectorAll('.open-album');
+      for(var k=0;k<links.length;k++){
+        links[k].addEventListener('click', function(e){ e.preventDefault(); openAlbum(parseInt(this.getAttribute('data-album'),10)||0); });
+      }
+      var lbClose = document.getElementById('lbClose');
+      if(lbClose){ lbClose.addEventListener('click', function(){ lb.style.display='none'; }); }
+      if(lb){ lb.addEventListener('click', function(e){ if(e.target===lb) lb.style.display='none'; }); }
+    })();
+
+    // ====== Contoh ambil dari Google Sheets (CSV) ======
+    async function loadFromSheet(csvUrl){
+      try{
+        const res = await fetch(csvUrl);
+        const txt = await res.text();
+        // FIX: gunakan regex baris lintas-OS yang valid
+        const rows = txt.split(/\r?\n/).filter(Boolean).map(r => r.split(','));
+        const headers = rows.shift().map(h=>h.trim().toLowerCase());
+        const idx = { judul: headers.indexOf('judul'), tanggal: headers.indexOf('tanggal'), kategori: headers.indexOf('kategori'), ringkas: headers.indexOf('ringkas'), tautan: headers.indexOf('tautan') };
+        const parsed = rows.map(cols => ({ judul: cols[idx.judul] || '-', tanggal: cols[idx.tanggal] || '1970-01-01', kategori: cols[idx.kategori] || 'Lainnya', ringkas: cols[idx.ringkas] || '', tautan: cols[idx.tautan] || '#' }));
+        // Render ke daftar kegiatan
+        var elList = document.getElementById('kegiatanList');
+        if(!elList) return;
+        parsed.sort(function(a,b){ return new Date(b.tanggal)-new Date(a.tanggal); });
+        elList.innerHTML='';
+        parsed.forEach(function(item){
+          var div=document.createElement('article');
+          div.className='kegiatan-item';
+          div.innerHTML='<h4>'+item.judul+'</h4>'+
+            '<div class="kegiatan-meta"><span>📅 '+ new Date(item.tanggal).toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}) +'</span><span class="badge">'+item.kategori+'</span></div>'+
+            '<p class="muted">'+item.ringkas+'</p>'+
+            '<div class="kegiatan-actions"><a class="btn" href="'+item.tautan+'" target="_blank" rel="noopener">Dokumentasi</a><a class="btn ghost" href="#kontak">Hubungi</a></div>';
+          elList.appendChild(div);
+        });
+      }catch(e){ console.warn('Gagal memuat CSV', e); }
+    }
+
+    // ===== DEV TESTS: minimal tests to prevent regression =====
+    (function runTests(){
+      var out = [];
+      function assert(name, cond){ out.push((cond? '✅':'❌')+' '+name); if(!cond) console.error('Test failed:', name); }
+      // Test 1: split Unix lines
+      var t1 = 'a,b,c\n1,2,3\n';
+      var r1 = t1.split(/\r?\n/).filter(Boolean);
+      assert('Split Unix (\\n) menghasilkan 2 baris', r1.length===2 && r1[0]==='a,b,c' && r1[1]==='1,2,3');
+      // Test 2: split Windows lines
+      var t2 = 'a,b\r\n1,2\r\n';
+      var r2 = t2.split(/\r?\n/).filter(Boolean);
+      assert('Split Windows (\\r\\n) menghasilkan 2 baris', r2.length===2 && r2[0]==='a,b' && r2[1]==='1,2');
+      // Test 3: parsing headers
+      var rows = t1.split(/\r?\n/).filter(Boolean).map(function(r){return r.split(',');});
+      var headers = rows.shift();
+      assert('Header pertama "a"', headers[0]==='a');
+      // Render results to UI
+      var el = document.getElementById('testResults');
+      if(el){ el.textContent = out.join('\n'); }
+      // Also log to console
+      out.forEach(function(line){ console.log('[TEST]', line); });
+    })();
+  </script>
+<script>
+  // ===== Panel Admin (client-side demo) =====
+  (function(){
+    var ADMIN_PASS = 'karangtaruna'; // UBAH password ini
+    var loginCard = document.getElementById('adminLoginCard');
+    var panel = document.getElementById('adminPanel');
+    var arsipCard = document.getElementById('adminArsip');
+    var inSession = sessionStorage.getItem('kt_admin')==='1';
+    function setState(logged){
+      if(!loginCard||!panel||!arsipCard) return;
+      if(logged){
+        panel.style.display='block';
+        arsipCard.style.display='block';
+        loginCard.querySelector('#btnAdminLogout').style.display='inline-block';
+      }else{
+        panel.style.display='none';
+        arsipCard.style.display='none';
+        loginCard.querySelector('#btnAdminLogout').style.display='none';
+      }
+    }
+    if(loginCard){
+      var btnLogin = document.getElementById('btnAdminLogin');
+      var btnLogout = document.getElementById('btnAdminLogout');
+      btnLogin.addEventListener('click', function(){
+        var pass = (document.getElementById('adminPass').value||'').trim();
+        if(pass===ADMIN_PASS){ sessionStorage.setItem('kt_admin','1'); setState(true); alert('Login berhasil'); }
+        else{ alert('Password salah'); }
+      });
+      btnLogout.addEventListener('click', function(){ sessionStorage.removeItem('kt_admin'); setState(false); alert('Anda telah keluar'); });
+      setState(inSession);
+    }
+
+    // Tambah Kegiatan
+    var btnAddKegiatan = document.getElementById('btnAddKegiatan');
+    if(btnAddKegiatan){ btnAddKegiatan.addEventListener('click', function(){
+      if(sessionStorage.getItem('kt_admin')!=='1'){ return alert('Masuk admin dahulu'); }
+      var item = {
+        judul: (document.getElementById('k_judul').value||'').trim(),
+        tanggal: (document.getElementById('k_tanggal').value||'').trim(),
+        kategori: (document.getElementById('k_kategori').value||'').trim(),
+        ringkas: (document.getElementById('k_ringkas').value||'').trim(),
+        tautan: (document.getElementById('k_tautan').value||'#').trim()
+      };
+      if(!item.judul || !item.tanggal){ return alert('Judul dan tanggal wajib diisi'); }
+      if(Array.isArray(window.DATA_KEGIATAN)){ window.DATA_KEGIATAN.push(item); }
+      // trigger re-render
+      var s = document.getElementById('searchKegiatan'); if(s){ s.dispatchEvent(new Event('input')); }
+      alert('Kegiatan ditambahkan.');
+      ['k_judul','k_tanggal','k_ringkas','k_tautan'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
+    }); }
+
+    // Tambah Arsip
+    var btnAddArsip = document.getElementById('btnAddArsip');
+    if(btnAddArsip){ btnAddArsip.addEventListener('click', function(){
+      if(sessionStorage.getItem('kt_admin')!=='1'){ return alert('Masuk admin dahulu'); }
+      var nama = (document.getElementById('a_nama').value||'').trim();
+      var jenis = (document.getElementById('a_jenis').value||'').trim();
+      var tanggal = (document.getElementById('a_tanggal').value||'').trim();
+      var tautan = (document.getElementById('a_tautan').value||'#').trim();
+      if(!nama || !tanggal){ return alert('Nama dokumen dan tanggal wajib diisi'); }
+      var tbody = document.getElementById('arsipTbody');
+      if(!tbody) return;
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>'+nama+'</td><td>'+jenis+'</td><td>'+tanggal+'</td><td><a class="btn ghost" target="_blank" rel="noopener" href="'+tautan+'">Lihat</a></td>';
+      tbody.prepend(tr);
+      // trigger filter supaya konsisten
+      var q = document.getElementById('arsipSearch'); if(q){ q.dispatchEvent(new Event('input')); }
+      ['a_nama','a_tanggal','a_tautan'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
+      alert('Dokumen ditambahkan.');
+    }); }
+  })();
+</script>
+</body>
+</html>
